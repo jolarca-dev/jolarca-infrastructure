@@ -21,6 +21,8 @@ custodians; no single person may hold, use, or rotate it alone.
 | WireGuard private keys         | per-host only           | host filesystem| on personnel/device change | `../docs/runbooks/wireguard-key-rotation.md` |
 | HashiCorp Vault unseal keys    | 3-of-5 key holders      | sealed, offline| annually            | `../docs/runbooks/vault-sealed.md` |
 | Break-glass GCP SA key         | 2 custodians *(dual)*   | Vaultwarden    | after EVERY use     | `../terraform/README.md` break-glass |
+| ZFS `vmdata` pool passphrase — pve-prod-hv03 *(pre-launch: paper)* | 1 operator (solo-era deviation 3) | sealed paper x1, safe; operational keyfile `/etc/vboxbackup/.vmdata_key` (0400) on host | upgrade to dual-copy split custody on first #185 trigger (real data / 2nd tenant VM / HW fault / SLA); immediately on suspected compromise | import-from-paper recovery attestation PASSED 2026-12-08 (escrow==keyfile==pool, three-way); evidence jol-infrastructure#184 |
+| PBS archive master key — datastore pbs-store ns `jolarca-hv03` *(pre-launch: paper)* | 1 operator (solo-era deviation 3) | sealed paper x1, safe (JSON master key); operational copy `/etc/pve/priv/storage/jolarca-pbs01.enc` (0600) on pve-prod-hv03 | same triggers as above; gen-1/gen-2 rotated 2026-12-08 after pre-use transcript exposures (ledger in jol-infrastructure#184) | restore drill PENDING first guest — positive paper-key gate required before any VM is declared protected |
 
 ## Known interim deviations (tracked)
 
