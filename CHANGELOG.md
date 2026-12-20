@@ -9,6 +9,11 @@ commits follow Conventional Commits. Infra changes are auditable history
 
 ### Added
 
+- Security: registered the `jolarca-hv02` marketplace PBS archive master key
+  (datastore `pbs-store`, namespace `jolarca-hv02`) in `security/key-custody.md`;
+  pre-launch single sealed-paper custody, operational `.enc` on pve-prod-hv02, key
+  rotated after a pre-use `storage.cfg` transcript exposure (deleted+rotated, zero
+  blast radius). Cross-ref jol-infrastructure#263. Restore drill pending first guest.
 - Repository scaffold: 90/10 Moat structure (terraform / ansible /
   kubernetes / backup / monitoring / security / docs / scripts).
 - Root compliance baseline: README, LICENSE (internal use only),
